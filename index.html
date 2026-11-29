@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geisy Ateliê Bolos | Cardápio</title>
+<meta name="description" content="Cardápio de bolos do Geisy Ateliê Bolos. Atelier de confeitaria fina, encomendas exclusivas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  /* Conceito: vitrine de atelier à noite. Preto quente, dourado da marca e um rosa
+     de glacê como segunda cor. Fotos em arco, faixa de sabores e brilhos dourados. */
+  :root {
+    --bg: #0c0a0b;
+    --bg-2: #161011;
+    --card: #1b1517;
+    --gold: #d6b06a;
+    --gold-soft: #ecd7a6;
+    --cream: #f8efe2;
+    --muted: #c0b3ab;
+    --rose: #eaa6b4;
+    --rose-deep: #7d2a40;
+    --line: rgba(214, 176, 106, .3);
+    --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --script: "Pinyon Script", "Snell Roundhand", "Brush Script MT", cursive;
+    --caps: "Cinzel", "Trajan Pro", Georgia, serif;
+    --body: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 70% 38% at 50% 0%, rgba(214,176,106,.16), transparent 70%),
+      radial-gradient(ellipse 60% 30% at 0% 55%, rgba(234,166,180,.10), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; }
+
+  /* Topo */
+  .hero { position: relative; text-align: center; padding-block: 3.4rem 2.4rem; }
+  .logo {
+    position: relative; width: 120px; height: 120px; margin: 0 auto 1.4rem;
+    border-radius: 50%; border: 1px solid var(--gold); background: #000;
+    display: grid; place-items: center; overflow: hidden;
+    box-shadow: 0 0 0 6px rgba(214,176,106,.1), 0 0 40px rgba(214,176,106,.25);
+  }
+  .logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .logo span { font-family: var(--display); font-size: 2.3rem; color: var(--gold); letter-spacing: .04em; }
+  .selo { font-family: var(--caps); font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+  h1 { margin-top: 1.1rem; font-weight: 400; }
+  .h1-top {
+    display: block; font-family: var(--caps); font-weight: 500; text-transform: uppercase;
+    font-size: clamp(1rem, 3.6vw, 1.5rem); letter-spacing: .34em; padding-left: .34em; color: var(--cream);
+  }
+  .h1-script {
+    display: block; font-family: var(--script); font-weight: 400;
+    font-size: clamp(5.4rem, 25vw, 10.5rem); line-height: 1.05; padding: .02em .1em .12em;
+    color: var(--gold);
+    background: linear-gradient(100deg, #b88a3e 0%, #f7e6b4 30%, #d6b06a 50%, #f7e6b4 70%, #b88a3e 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: brilho-texto 7s ease-in-out infinite;
+  }
+  @keyframes brilho-texto { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+  .sub {
+    max-width: 34rem; margin: .6rem auto 0; color: var(--cream);
+    font-family: var(--display); font-style: italic; font-weight: 500;
+    font-size: clamp(1.25rem, 4vw, 1.6rem); line-height: 1.35; text-wrap: balance;
+  }
+  .acoes { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.8rem; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: .85rem 1.6rem; border-radius: 999px; text-decoration: none;
+    font-weight: 500; font-size: .95rem; letter-spacing: .02em;
+    border: 1px solid var(--gold); transition: background .2s, color .2s, transform .2s;
+  }
+  .btn-ouro { background: var(--gold); color: #1a1408; }
+  .btn-ouro:hover { background: var(--gold-soft); transform: translateY(-1px); }
+  .btn-linha { color: var(--gold-soft); }
+  .btn-linha:hover { background: rgba(214,176,106,.12); }
+
+  /* Brilhos dourados no topo */
+  .brilho {
+    position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s);
+    background: var(--gold-soft); opacity: 0; pointer-events: none;
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    animation: brilhar var(--d) ease-in-out var(--a) infinite;
+  }
+  @keyframes brilhar {
+    0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+    50% { opacity: .95; transform: scale(1) rotate(45deg); }
+  }
+
+  /* Faixa de sabores */
+  .faixa {
+    overflow: hidden; border-block: 1px solid var(--line); padding-block: .9rem; margin-block: 1.2rem 3rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .faixa-trilho { display: flex; width: max-content; animation: rolar 36s linear infinite; }
+  .faixa-grupo { display: flex; flex-shrink: 0; }
+  .faixa span {
+    font-family: var(--caps); font-size: .82rem; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--gold-soft); white-space: nowrap; padding-inline: 1.4rem;
+  }
+  .faixa span::after { content: "✦"; margin-left: 2.8rem; color: var(--rose); }
+  @keyframes rolar { to { transform: translateX(-50%); } }
+
+  h2 {
+    font-family: var(--script); font-weight: 400; color: var(--gold-soft);
+    font-size: clamp(3rem, 12vw, 4.8rem); line-height: 1.1; text-align: center; text-wrap: balance;
+  }
+  .intro {
+    text-align: center; color: var(--muted); max-width: 34rem; margin: .4rem auto 0;
+    font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.3rem; line-height: 1.4;
+  }
+
+  /* Cardápio */
+  .grade {
+    display: grid; gap: 2.8rem 1.6rem; margin-top: 2.6rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+  .bolo { display: flex; flex-direction: column; min-width: 0; }
+  .foto {
+    position: relative; aspect-ratio: 4 / 5; width: 100%;
+    border-radius: 999px 999px 8px 8px; border: 1px solid var(--line); overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(234,166,180,.16), transparent 60%),
+      var(--card);
+    transition: box-shadow .25s, border-color .25s, transform .25s;
+  }
+  .foto::after {
+    content: "Sua foto aqui"; position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: var(--display); font-style: italic; font-size: 1.3rem; color: rgba(214,176,106,.55);
+    padding-top: 22%;
+  }
+  .foto img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+  .bolo:hover .foto {
+    border-color: var(--gold); transform: translateY(-4px);
+    box-shadow: 0 0 0 5px rgba(234,166,180,.14), 0 14px 34px rgba(0,0,0,.45);
+  }
+
+  .info { padding: 1.1rem .4rem 0; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+  .tag {
+    align-self: flex-start; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--rose); border: 1px solid rgba(234,166,180,.45); background: rgba(125,42,64,.35);
+    padding: .22rem .75rem; border-radius: 999px;
+  }
+  h3 { font-family: var(--display); font-weight: 700; font-size: 1.75rem; line-height: 1.12; color: var(--gold-soft); }
+  .info p { color: var(--muted); font-size: .96rem; flex: 1; }
+  .encomendar {
+    align-self: flex-start; margin-top: .5rem; text-decoration: none; font-size: .9rem;
+    color: var(--gold-soft); border-bottom: 1px solid var(--gold); padding-bottom: 2px;
+    transition: color .2s, border-color .2s;
+  }
+  .encomendar:hover { color: #fff; border-color: #fff; }
+
+  /* Divisor */
+  .fio { display: flex; align-items: center; gap: 1rem; color: var(--gold); margin-block: 4.5rem 2.6rem; }
+  .fio::before, .fio::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* Como encomendar */
+  .passos {
+    list-style: none; padding: 0; display: grid; gap: 1.6rem; margin: 2.4rem 0 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+  .passos li { text-align: center; padding: 0 .6rem; }
+  .passos b {
+    display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto .8rem;
+    border-radius: 50%; border: 1px solid var(--gold); color: var(--gold);
+    font-family: var(--display); font-size: 1.7rem; font-weight: 600;
+  }
+  .passos h4 { font-family: var(--display); font-size: 1.45rem; color: var(--gold-soft); line-height: 1.2; }
+  .passos p { color: var(--muted); font-size: .95rem; margin-top: .3rem; }
+  .cta { text-align: center; margin-block: 2.4rem 3.4rem; }
+
+  /* Rodapé */
+  footer { text-align: center; padding-block: 1rem 3rem; color: var(--muted); font-size: .92rem; }
+  footer .marca { font-family: var(--script); font-size: 2.6rem; line-height: 1.2; color: var(--gold-soft); }
+  footer p + p { margin-top: .3rem; }
+  footer a { color: var(--gold-soft); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .h1-script { animation: none; background-position: 50% 0; }
+    .brilho { animation: none; opacity: .6; transform: none; }
+    .faixa-trilho { animation: none; }
+    .faixa { overflow-x: auto; }
+    .btn, .encomendar, .foto { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <header class="hero">
+    <!-- Brilhos decorativos. Para tirar, apague estas linhas. -->
+    <b class="brilho" aria-hidden="true" style="--x:12%;--y:14%;--s:16px;--d:4.2s;--a:-.5s"></b>
+    <b class="brilho" aria-hidden="true" style="--x:86%;--y:10%;--s:20px;--d:5s;--a:-2s"></b>
+    <b class="brilho" aria-hidden="true" style="--x:24%;--y:46%;--s:12px;--d:3.6s;--a:-1.2s"></b>
+    <b class="brilho" aria-hidden="true" style="--x:78%;--y:52%;--s:14px;--d:4.6s;--a:-3s"></b>
+    <b class="brilho" aria-hidden="true" style="--x:6%;--y:74%;--s:18px;--d:5.4s;--a:-2.6s"></b>
+    <b class="brilho" aria-hidden="true" style="--x:92%;--y:80%;--s:12px;--d:3.9s;--a:-.9s"></b>
+
+    <!-- LOGO: coloque o arquivo em fotos/logo.png. Enquanto não existir, aparece o monograma GAB. -->
+    <div class="logo">
+      <span>GAB</span>
+      <img src="fotos/logo.png" alt="Logo Geisy Ateliê Bolos" onerror="this.remove()">
+    </div>
+    <p class="selo">Geisy Ateliê Bolos</p>
+    <h1><span class="h1-top">Cardápio de</span><span class="h1-script">Bolos</span></h1>
+    <p class="sub">Atelier de confeitaria fina. Sabores que encantam, detalhes que impressionam.</p>
+    <div class="acoes">
+      <a class="btn btn-ouro" href="#cardapio">Ver os bolos</a>
+      <a class="btn btn-linha" href="https://wa.me/5549988123415" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- Faixa de sabores. Edite os nomes; o segundo grupo é uma cópia do primeiro (necessário para a rolagem sem cortes). -->
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa-trilho">
+      <div class="faixa-grupo">
+        <span>Ninho com Morango</span><span>Brigadeiro Gourmet</span><span>Red Velvet</span><span>Prestígio</span>
+        <span>Limão Siciliano</span><span>Maracujá</span><span>Naked Cake</span><span>Cenoura com Ganache</span>
+      </div>
+      <div class="faixa-grupo">
+        <span>Ninho com Morango</span><span>Brigadeiro Gourmet</span><span>Red Velvet</span><span>Prestígio</span>
+        <span>Limão Siciliano</span><span>Maracujá</span><span>Naked Cake</span><span>Cenoura com Ganache</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="cardapio" aria-labelledby="t-cardapio">
+    <h2 id="t-cardapio">Encomendas exclusivas</h2>
+    <p class="intro">Escolha o seu favorito e peça pelo WhatsApp. Também fazemos bolos sob medida para a sua ocasião.</p>
+
+    <!--
+      COMO TROCAR AS FOTOS
+      1) Crie uma pasta chamada "fotos" ao lado deste arquivo.
+      2) Salve cada foto lá (ex.: bolo1.jpg, bolo2.jpg...).
+      3) Cada bolo abaixo já aponta para fotos/boloN.jpg. Use o mesmo nome ou edite o src="..." da tag <img>.
+      Para editar nome ou descrição, altere os textos dentro de <h3> e <p>.
+    -->
+    <div class="grade">
+
+      <article class="bolo">
+        <div class="foto"><img src="fotos/bolo1.jpg" alt="Bolo Ninho com Morango" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <span class="tag">Clássico</span>
+          <h3>Bolo Ninho com Morango</h3>
+          <p>Massa fofinha de baunilha, creme aveludado de leite Ninho e morangos frescos. Leve, cremoso e sempre o primeiro a acabar.</p>
+          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20e%20quero%20encomendar%3A%20Bolo%20Ninho%20com%20Morango" target="_blank" rel="noopener">Encomendar →</a>
+        </div>
+      </article>
+
+      <article class="bolo">
+        <div class="foto"><img src="fotos/bolo2.jpg" alt="Bolo Brigadeiro Gourmet" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <span class="tag">Chocolate</span>
+          <h3>Bolo Brigadeiro Gourmet</h3>
+          <p>Massa de chocolate bem molhadinha, brigadeiro cremoso no ponto certo e cobertura de ganache brilhante.</p>
+          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20e%20quero%20encomendar%3A%20Bolo%20Brigadeiro%20Gourmet" target="_blank" rel="noopener">Encomendar →</a>
+        </div>
+      </article>
+
+      <article class="bolo">
+        <div class="foto"><img src="fotos/bolo3.jpg" alt="Bolo Red Velvet" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <span class="tag">Sofisticado</span>
+          <h3>Bolo Red Velvet</h3>
+          <p>Massa aveludada de cor intensa com creme de cream cheese suave e levemente adocicado. Elegante em qualquer mesa.</p>
+          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20e%20quero%20encomendar%3A%20Bolo%20Red%20Velvet" target="_blank" rel="noopener">Encomendar →</a>
+        </div>
+      </article>
+
+      <article class="bolo">
+        <div class="foto"><img src="fotos/bolo4.jpg" alt="Bolo Prestígio" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <span class="tag">Coco e chocolate</span>
+          <h3>Bolo Prestígio</h3>
+          <p>Massa de chocolate com recheio cremoso de coco e cobertura de chocolate. A combinação que todo mundo ama.</p>
+          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20e%20quero%20encomendar%3A%20Bolo%20Prest%C3%ADgio" target="_blank" rel="noopener">Encomendar →</a>
+        </div>
+      </article>
+
+      <article class="bolo">
+        <div class="foto"><img src="fotos/bolo5.jpg" alt="Bolo Limão Siciliano" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <span class="tag">Cítrico</span>
+          <h3>Bolo Limão Siciliano</h3>
+          <p>Massa macia perfumada com raspas de limão, creme leve e um toque azedinho que deixa cada fatia fresca e delicada.</p>
+          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20e%20quero%20encomendar%3A%20Bolo%20Lim%C3%A3o%20Siciliano" target="_blank" rel="noopener">Encomendar →</a>
+        </div>
+      </article>
+
+      <article class="bolo">
+        <div class="foto"><img src="fotos/bolo6.jpg" alt="Bolo Maracujá com Chocolate Branco" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <span class="tag">Frutado</span>
+          <h3>Bolo Maracujá com Chocolate Branco</h3>
+          <p>Mousse de maracujá azedinho sobre massa branca, finalizado com chocolate branco cremoso. Equilíbrio entre doce e fresco.</p>
+          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20e%20quero%20encomendar%3A%20Bolo%20Maracuj%C3%A1%20com%20Chocolate%20Branco" target="_blank" rel="noopener">Encomendar →</a>
+        </div>
+      </article>
+
+      <article class="bolo">
+        <div class="foto"><img src="fotos/bolo7.jpg" alt="Naked Cake de Frutas" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <span class="tag">Rústico chique</span>
+          <h3>Naked Cake de Frutas</h3>
+          <p>Camadas de massa com creme leve e frutas da estação à mostra. Bonito para fotos e perfeito para festas ao ar livre.</p>
+          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20e%20quero%20encomendar%3A%20Naked%20Cake%20de%20Frutas" target="_blank" rel="noopener">Encomendar →</a>
+        </div>
+      </article>
+
+      <article class="bolo">
+        <div class="foto"><img src="fotos/bolo8.jpg" alt="Bolo de Cenoura com Ganache" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <span class="tag">Caseirinho</span>
+          <h3>Bolo de Cenoura com Ganache</h3>
+          <p>Massa de cenoura fofa e úmida coberta com ganache de chocolate cremosa. O sabor de casa com acabamento de atelier.</p>
+          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20e%20quero%20encomendar%3A%20Bolo%20de%20Cenoura%20com%20Ganache" target="_blank" rel="noopener">Encomendar →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="fio" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.9 7.4L23 9.3l-6 5.2 1.9 8L12 18.2 5.1 22.5l1.9-8-6-5.2 8.1-.9z"/></svg>
+  </div>
+
+  <section aria-labelledby="t-como">
+    <h2 id="t-como">Como encomendar</h2>
+    <ol class="passos">
+      <li>
+        <b>1</b>
+        <h4>Escolha o bolo</h4>
+        <p>Veja o cardápio e separe o sabor que mais combina com a sua ocasião.</p>
+      </li>
+      <li>
+        <b>2</b>
+        <h4>Chame no WhatsApp</h4>
+        <p>Toque em "Encomendar" e a mensagem já sai pronta com o nome do bolo.</p>
+      </li>
+      <li>
+        <b>3</b>
+        <h4>Combine os detalhes</h4>
+        <p>Conversamos sobre tamanho, decoração e data para deixar tudo do seu jeito.</p>
+      </li>
+    </ol>
+    <div class="cta">
+      <a class="btn btn-ouro" href="https://wa.me/5549988123415" target="_blank" rel="noopener">Fazer minha encomenda</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p class="marca">Geisy Ateliê Bolos</p>
+  <p>Atelier de confeitaria fina · Encomendas exclusivas</p>
+  <p>Instagram: Geisy's delicious cakes</p>
+  <p><a href="https://wa.me/5549988123415" target="_blank" rel="noopener">WhatsApp (49) 98812-3415</a></p>
+</footer>
+
+</body>
+</html>
